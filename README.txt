@@ -1,6 +1,6 @@
-PIPELINE ARTICLES – EXPORT & WEEKLY PROCESSING
+# PIPELINE ARTICLES – EXPORT & WEEKLY PROCESSING
 
-OBJECTIF DU PROJET
+## OBJECTIF DU PROJET
 
 Automatiser le traitement hebdomadaire des ventes articles :
 
@@ -10,89 +10,131 @@ Automatiser le traitement hebdomadaire des ventes articles :
 4.  Historisation des ventes hebdomadaires
 5.  Publication d’un snapshot final dans Google Drive
 
-Le projet est conçu pour être : - Modulaire - Rejouable - Testable étape
-par étape - Automatisable
+Le projet est conçu pour être :
 
-STRUCTURE DU PROJET
+- Modulaire
+- Rejouable
+- Testable étape par étape
+- Automatisable
 
-run_pipeline.py
+## STRUCTURE DU PROJET
+
+### run_pipeline.py
 
 Point d’entrée principal du projet.
 
-Permet d’exécuter une étape spécifique via : python run_pipeline.py
-–step
+Permet d’exécuter une étape spécifique via :
 
-Étapes disponibles : - export - weekly - weekly_history - all
+```bash
+python run_pipeline.py –step
+```
 
-auth_google.py
+Étapes disponibles :
 
-Gère l’authentification OAuth2 et la connexion aux APIs : - Google
-Sheets - Google Drive
+- export
+- weekly
+- weekly_history
+- all
 
-access_ops.py
+### auth_google.py
 
-Responsable de : - Connexion à la base Access (.mdb) - Exécution des
-requêtes SQL - Récupération des données brutes
+Gère l’authentification OAuth2 et la connexion aux APIs :
 
-sheets_ops.py
+- Google Sheets
+- Google Drive
 
-step_export() - Lit les données depuis Access - Écrit dans l’onglet
-“Articles” - Retourne export_ts (YYYY-MM-DD)
 
-step_publish(export_ts) - Copie la Google Sheet dans le dossier Drive
-final - Supprime les anciens snapshots - Archive le fichier MDB si
-activé
+### access_ops.py
 
-weekly_ops.py
+Responsable de :
 
-step_weekly() - Lit l’onglet “Articles” - Calcule QteVendu_Semaine -
-Écrit dans l’onglet “Articles_Weekly”
+- Connexion à la base Access (.mdb)
+- Exécution des requêtes SQL
+- Récupération des données brutes
 
-step_weekly_history() - Lit “Articles_Weekly” - Filtre
-QteVendu_Semaine > 0 - Append dans “Articles_Weekly_History” -
-Anti-doublons basé sur (Week_Ending, ID)
+### sheets_ops.py
 
-drive_ops.py
+- `step_export()`
+  - Lit les données depuis Access
+  - Écrit dans l’onglet “Articles”
+  - Retourne export_ts (YYYY-MM-DD)
+- `step_publish(export_ts)`
+  - Copie la Google Sheet dans le dossier Drive final
+  - Supprime les anciens snapshots
+  - Archive le fichier MDB si activé
 
-Fonctions techniques Drive : - publish_sheet_snapshot() -
-delete_previous_snapshots() - archive_mdb_with_date()
+### weekly_ops.py
 
-config.py
+- step_weekly()
+  - Lit l’onglet “Articles”
+  - Calcule QteVendu_Semaine
+  - Écrit dans l’onglet “Articles_Weekly”
+- step_weekly_history()
+  - Lit “Articles_Weekly”
+  - Filtre QteVendu_Semaine > 0
+  - Append dans “Articles_Weekly_History”
+  - Anti-doublons basé sur (Week_Ending, ID)
 
-Contient : - IDs Google Sheet - IDs dossiers Drive - Paramètres
-colonnes - Options d’archivage
+### drive_ops.py
 
-UTILISATION
+Fonctions techniques Drive :
+
+- publish_sheet_snapshot()
+- delete_previous_snapshots()
+- archive_mdb_with_date()
+
+### config.py
+
+Contient :
+
+- IDs Google Sheet
+- IDs dossiers Drive
+- Paramètres colonnes
+- Options d’archivage
+
+## UTILISATION
 
 Exécuter une seule étape :
 
-    python run_pipeline.py --step export
-    python run_pipeline.py --step weekly
-    python run_pipeline.py --step weekly_history
+```
+python run_pipeline.py --step export
+python run_pipeline.py --step weekly
+python run_pipeline.py --step weekly_history
+```
 
 Exécuter le pipeline complet :
 
-    python run_pipeline.py --step all
+```
+python run_pipeline.py --step all
+```
 
-Ordre d’exécution du mode ALL : 1. export 2. weekly 3. weekly_history 4.
-publish
+Ordre d’exécution du mode ALL :
 
-ONGLETS GOOGLE SHEET
+1. export
+2. weekly
+3. weekly_history
+4. publish
 
-Articles - Données brutes issues de Access
+## ONGLETS GOOGLE SHEET
 
-Articles_Weekly - Résultats du calcul hebdomadaire
+- Articles: Données brutes issues de Access
+- Articles_Weekly: Résultats du calcul hebdomadaire
+- Articles_Weekly_History: Historique cumulé des ventes hebdomadaires
 
-Articles_Weekly_History - Historique cumulé des ventes hebdomadaires
+## ARCHITECTURE
 
-ARCHITECTURE
+Chaque étape est indépendante :
 
-Chaque étape est indépendante : - Aucune dépendance mémoire entre
-steps - Les données sont relues depuis Google Sheets - Compatible
-exécution séparée ou complète
+- Aucune dépendance mémoire entre steps
+- Les données sont relues depuis Google Sheets
+- Compatible exécution séparée ou complète
 
-RESUME
+## RESUME
 
-Ce pipeline automatise : - L’extraction des données - Le calcul
-hebdomadaire - L’historisation - La publication finale - Le nettoyage
-automatique des snapshots
+Ce pipeline automatise :
+
+- L’extraction des données
+- Le calcul hebdomadaire
+- L’historisation
+- La publication finale
+- Le nettoyage automatique des snapshots

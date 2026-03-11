@@ -1,5 +1,19 @@
 # PIPELINE ARTICLES – EXPORT & WEEKLY PROCESSING
 
+## INSTALLATION ET EXECUTION
+
+Sur linux, un backend ODBC MS Access est nécessaire. Pour debian:
+
+```
+# apt install mdbtools odbc-mdbtools unixodbc
+```
+
+Pour installer les dépendances du script:
+
+```
+pip install -e .
+```
+
 ## OBJECTIF DU PROJET
 
 Automatiser le traitement hebdomadaire des ventes articles :

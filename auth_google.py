@@ -23,7 +23,7 @@ import config
 # =========================
 def get_oauth_creds(scopes: list[str]) -> Credentials:
     """
-    Get OAuth credentials for the user (stored in TOKEN_JSON).
+    Get OAuth credentials for the user (stored in TOKEN_CACHE_PATH).
     First run opens a browser to authorize.
     """
     
@@ -47,7 +47,7 @@ def get_oauth_creds(scopes: list[str]) -> Credentials:
         flow = InstalledAppFlow.from_client_secrets_file(config.OAUTH_CLIENT_SECRET_JSON, scopes=scopes)
         creds = flow.run_local_server(port=0)
         # Sauver le token pour les runs suivants
-        with open(config.TOKEN_JSON, "w", encoding="utf-8") as f:
+        with open(config.TOKEN_CACHE_PATH, "w", encoding="utf-8") as f:
             f.write(creds.to_json())
 
     return creds

@@ -24,7 +24,13 @@ def connect_access() -> pyodbc.Connection:
     Ouvre une connexion ODBC vers le fichier Access (.mdb) téléchargé localement. 
     Important : On utilise le DSN (driver Access 32 bits) configuré sur Windows.
     """
-    return pyodbc.connect(f"DRIVER={config.DSN_NAME};DBQ={config.LOCAL_MDB_PATH};")
+    connect_str_mask = "DRIVER={};DBQ={};"
+    try:
+        connect_str = connect_str_mask.format(config.DSN_NAME_UNIX, config.LOCAL_MDB_PATH)
+        return pyodbc.connect(connect_str)
+    except pyodbc.Error:
+        connect_str = connect_str_mask.format(config.DSN_NAME_WINDOWS, config.LOCAL_MDB_PATH)
+        return pyodbc.connect(connect_str)
 
 
 def build_safe_select_sql(limit: int | None) -> str:

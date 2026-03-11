@@ -17,7 +17,8 @@ GWORKSHEET_NAME = "Articles"
 
 # --- Access / ODBC ---
 # Nom du DSN ODBC configuré sur Windows (Access 32 bits)
-DSN_NAME = "MS Access Database"
+DSN_NAME_WINDOWS = "MS Access Database"
+DSN_NAME_UNIX = "MDBTools"
 TABLE_NAME = "Articles"
 
 # --- Export ---

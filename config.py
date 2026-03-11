@@ -5,13 +5,12 @@
 
 # --- Google Drive (source du fichier Access) ---
 MDB_FILE_ID = "1QKFIT6kJuouVcYTBIT-cNOrCnuqylwGd"
-LOCAL_MDB_PATH = r".\_cache\source.mdb"     # Chemin local temporaire pour télécharger le .mdb
+LOCAL_MDB_PATH = "./_cache/source.mdb"     # Chemin local temporaire pour télécharger le .mdb
 
 # --- OAuth (compte utilisateur Google) ---
 # Fichier client OAuth (Desktop app)
-OAUTH_CLIENT_SECRET_JSON = r"C:\Users\FrinziH\Downloads\drive\Epicerie_Detour\access_to_sheets\_cache\client_secret.json"
-TOKEN_CACHE_PATH = r".\_cache\token.json"      # Token OAuth généré automatiquement au premier login
-
+OAUTH_CLIENT_SECRET_JSON = "_cache/client_secret.json"
+TOKEN_CACHE_PATH = "./_cache/token.json"      # Token OAuth généré automatiquement au premier login
 # --- Google Sheets (destination) ---
 GSHEET_ID = "1wm4vI3YdJv_31aHaqi3EWi3CB82hVavOLbrFQvKpx3c"
 GWORKSHEET_NAME = "Articles"
